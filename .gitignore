@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Kept out of the public repo
+.claude
+repos
+*.zip
+public/Muhammad-Imran-CV.pdf
+public/evidence
