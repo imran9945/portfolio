@@ -12,6 +12,11 @@ import { SourcesToggle } from "./SourcesToggle";
 export function Thread() {
   const [active, setActive] = useState(0);
 
+  // If React ever has to redraw the page, it drops the marker the head script set. Put it back.
+  useEffect(() => {
+    document.documentElement.dataset.js = "";
+  }, []);
+
   useEffect(() => {
     let frame = 0;
     const measure = () => {

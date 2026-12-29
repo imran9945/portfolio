@@ -5,6 +5,12 @@ import "./globals.css";
 const display = Stack_Sans_Notch({ subsets: ["latin"], variable: "--font-display", weight: "variable" });
 const text = Stack_Sans_Text({ subsets: ["latin"], variable: "--font-text", weight: "variable" });
 
+/**
+ * Runs before React starts. Marks the page as scripted, and clears line breaks and comments
+ * that a host adds to the head (Netlify does). React would reject the page and redraw it.
+ */
+const prepare = `document.documentElement.dataset.js="";for(const n of [...document.head.childNodes])if((n.nodeType===3&&!n.data.trim())||(n.nodeType===8&&/^\\s/.test(n.data)))n.remove()`;
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const title = "Muhammad Imran, senior software engineer who tests AI";
 const description =
@@ -35,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+        <script dangerouslySetInnerHTML={{ __html: prepare }} />
       </head>
       <body>{children}</body>
     </html>
